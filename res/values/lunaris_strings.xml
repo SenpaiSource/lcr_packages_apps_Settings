@@ -167,7 +167,7 @@
     <string name="vpn_enforce_dns_summary">Disable the private DNS when connected to a VPN\nWill restore upon disconnecting</string>
 
     <!-- Model and Hardware -->
-    <string name="lunaris_version">Lunaris-AOSP Version</string>
+    <string name="lunaris_version">Lunaris CLO Version</string>
     <string name="lunaris_device_title">Device</string>
     <string name="lunaris_processor_code_title">Processor</string>
     <string name="lunaris_battery_type_title">Battery</string>
