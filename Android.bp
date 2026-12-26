@@ -143,10 +143,8 @@ android_library {
         "dynamiccolors",
         "com.android.text.flags-aconfig-java",
 
-        // Lineage dependencies
-        "org.lineageos.platform.internal",
-        "LineagePreferenceLib",
         "SystemUISharedLib",
+        "vendor.lineage.touch-V1-java",
         "androidx.compose.ui_ui",
         "androidx.compose.ui_ui-tooling-preview",
         "androidx.compose.foundation_foundation",

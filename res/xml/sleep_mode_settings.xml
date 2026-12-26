@@ -19,7 +19,7 @@
     xmlns:settings="http://schemas.android.com/apk/res/com.android.settings"
     android:title="@string/sleep_mode_title">
 
-    <lineageos.preference.SecureSettingMainSwitchPreference
+    <org.lunaris.settings.preferences.SecureSettingMainSwitchPreference
         android:defaultValue="false"
         android:key="sleep_mode_enabled"
         android:title="@string/night_display_activation_on_manual" />

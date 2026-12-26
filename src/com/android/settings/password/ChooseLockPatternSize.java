@@ -38,7 +38,7 @@ import com.android.settings.utils.SettingsDividerItemDecoration;
 import com.google.android.setupdesign.GlifPreferenceLayout;
 import com.google.android.setupdesign.util.ThemeHelper;
 
-import org.lineageos.internal.logging.LineageMetricsLogger;
+import com.android.internal.lineage.logging.LineageMetricsLogger;
 
 public class ChooseLockPatternSize extends SettingsActivity {
 

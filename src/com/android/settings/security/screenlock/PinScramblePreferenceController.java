@@ -25,7 +25,7 @@ import com.android.internal.widget.LockPatternUtils;
 import com.android.settings.core.PreferenceControllerMixin;
 import com.android.settingslib.core.AbstractPreferenceController;
 
-import lineageos.providers.LineageSettings;
+import android.provider.Settings;
 
 public class PinScramblePreferenceController extends AbstractPreferenceController
         implements PreferenceControllerMixin, Preference.OnPreferenceChangeListener {
@@ -54,9 +54,9 @@ public class PinScramblePreferenceController extends AbstractPreferenceControlle
 
     @Override
     public void updateState(Preference preference) {
-        ((TwoStatePreference) preference).setChecked(LineageSettings.System.getInt(
+        ((TwoStatePreference) preference).setChecked(Settings.System.getInt(
                 mContext.getContentResolver(),
-                LineageSettings.System.LOCKSCREEN_PIN_SCRAMBLE_LAYOUT,
+                Settings.System.LOCKSCREEN_PIN_SCRAMBLE_LAYOUT,
                 0) == 1);
     }
 
@@ -69,9 +69,9 @@ public class PinScramblePreferenceController extends AbstractPreferenceControlle
 
     @Override
     public boolean onPreferenceChange(Preference preference, Object newValue) {
-        LineageSettings.System.putInt(
+        Settings.System.putInt(
                 mContext.getContentResolver(),
-                LineageSettings.System.LOCKSCREEN_PIN_SCRAMBLE_LAYOUT,
+                Settings.System.LOCKSCREEN_PIN_SCRAMBLE_LAYOUT,
                 (Boolean) newValue ? 1 : 0);
         return true;
     }

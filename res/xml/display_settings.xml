@@ -167,11 +167,6 @@
             settings:controller="com.android.settings.display.ColorModePreferenceController"
             settings:keywords="@string/keywords_color_mode"/>
 
-        <lineageos.preference.LineagePartsPreference
-            android:key="live_display_color_profile"
-            settings:replacesKey="color_mode"
-            settings:requiresConfig="@*lineageos.platform:bool/config_enableLiveDisplay"
-            settings:requiresFeature="lineagehardware:FEATURE_DISPLAY_MODES" />
 
         <Preference
             android:fragment="com.android.settings.display.ColorContrastFragment"
@@ -209,11 +204,6 @@
             settings:keywords="@string/keywords_auto_rotate"
             settings:controller="com.android.settings.display.DeviceStateAutoRotateOverviewController"/>
 
-        <lineageos.preference.LineagePartsPreference
-            android:key="rotation"
-            settings:replacesKey="auto_rotate"
-            settings:requiresConfig="@*lineageos.platform:bool/config_enableAdvancedRotationSettings"
-            settings:requiresFeature="android.hardware.sensor.accelerometer" />
 
         <Preference
             android:key="gpu_composition_apps"
@@ -260,9 +250,6 @@
             android:title="@string/show_operator_name_title"
             android:summary="@string/show_operator_name_summary"/>
 
-        <!--<lineageos.preference.LineagePartsPreference
-            android:key="long_screen_settings"
-            settings:requiresConfig="@*lineageos.platform:bool/config_haveHigherAspectRatioScreen" />-->
 
         <Preference
             android:key="screensaver"
@@ -287,41 +274,36 @@
             settings:controller="com.android.settings.display.BlurSettingsPreferenceController" />
 
         <!-- Prevent accidental wake-up -->
-        <lineageos.preference.LineageSystemSettingSwitchPreference
+        <co.aospa.framework.preference.SystemSettingSwitchPreference
             android:key="proximity_on_wake"
             android:title="@string/proximity_wake_title"
             android:summary="@string/proximity_wake_summary"
-            android:defaultValue="@*lineageos.platform:bool/config_proximityCheckOnWakeEnabledByDefault"
-            settings:requiresConfig="@*lineageos.platform:bool/config_proximityCheckOnWake" />
+            android:defaultValue="@*android:bool/config_proximityCheckOnWakeEnabledByDefault" />
 
         <!-- Double tap to sleep -->
-        <lineageos.preference.LineageSystemSettingSwitchPreference
+        <co.aospa.framework.preference.SystemSettingSwitchPreference
             android:key="double_tap_sleep_gesture"
             android:title="@string/status_bar_double_tap_to_sleep_title"
             android:summary="@string/status_bar_double_tap_to_sleep_summary"
-            android:defaultValue="@*lineageos.platform:bool/config_dt2sGestureEnabledByDefault"
-            settings:requiresConfig="@*lineageos.platform:bool/config_dt2sGestureAvailable" />
+            android:defaultValue="@*android:bool/config_dt2sGestureEnabledByDefault" />
 
-        <lineageos.preference.LineageGlobalSettingSwitchPreference
+        <co.aospa.framework.preference.GlobalSettingSwitchPreference
             android:key="wake_when_plugged_or_unplugged"
             android:title="@string/wake_when_plugged_or_unplugged_title"
             android:summary="@string/wake_when_plugged_or_unplugged_summary"
-            android:defaultValue="@*android:bool/config_unplugTurnsOnScreen"
-            settings:requiresConfig="@bool/config_show_top_level_battery" />
+            android:defaultValue="@*android:bool/config_unplugTurnsOnScreen" />
 
-        <lineageos.preference.LineageSystemSettingSwitchPreference
+        <co.aospa.framework.preference.SystemSettingSwitchPreference
             android:key="high_touch_polling_rate_enable"
             android:title="@string/high_touch_polling_rate_title"
             android:summary="@string/high_touch_polling_rate_summary"
-            android:defaultValue="false"
-            settings:requiresFeature="lineagehardware:FEATURE_HIGH_TOUCH_POLLING_RATE" />
+            android:defaultValue="false" />
 
-        <lineageos.preference.LineageSystemSettingSwitchPreference
+        <co.aospa.framework.preference.SystemSettingSwitchPreference
             android:key="high_touch_sensitivity_enable"
             android:title="@string/high_touch_sensitivity_title"
             android:summary="@string/high_touch_sensitivity_summary"
-            android:defaultValue="false"
-            settings:requiresFeature="lineagehardware:FEATURE_HIGH_TOUCH_SENSITIVITY" />
+            android:defaultValue="false" />
 
         <ListPreference
             android:key="theme"

@@ -21,7 +21,7 @@
     android:title="@string/system_navigation_title"
     settings:keywords="@string/keywords_system_navigation">
 
-    <lineageos.preference.LineageSystemSettingSwitchPreference
+    <co.aospa.framework.preference.SystemSettingSwitchPreference
         android:key="force_show_navbar"
         android:title="@string/navbar_visibility_title"
         android:summary="@string/navbar_visibility_summary"

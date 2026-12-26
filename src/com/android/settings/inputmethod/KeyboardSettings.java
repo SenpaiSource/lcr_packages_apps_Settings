@@ -23,6 +23,11 @@ import static android.app.admin.DevicePolicyResources.Strings.Settings.WORK_PROF
 import android.app.settings.SettingsEnums;
 import android.content.Context;
 import android.os.Bundle;
+import android.os.ServiceManager;
+
+import androidx.preference.Preference;
+
+import vendor.lineage.touch.IStylusMode;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -37,7 +42,6 @@ import com.android.settingslib.core.AbstractPreferenceController;
 import com.android.settingslib.core.lifecycle.Lifecycle;
 import com.android.settingslib.search.SearchIndexable;
 
-import lineageos.hardware.LineageHardwareManager;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -51,6 +55,14 @@ public class KeyboardSettings extends DashboardFragment {
     private static final String KEY_KEYBOARDS_CATEGORY = "keyboards_category";
     private static final String KEY_POINTER_CATEGORY = "pointer_category";
     private static final String KEY_TOUCH_HOVERING = "feature_touch_hovering";
+
+    private static boolean isTouchHoveringSupported() {
+        try {
+            return ServiceManager.isDeclared(IStylusMode.DESCRIPTOR + "/default");
+        } catch (Exception e) {
+            return false;
+        }
+    }
 
     @Override
     public int getMetricsCategory() {
@@ -74,6 +86,12 @@ public class KeyboardSettings extends DashboardFragment {
         replaceEnterpriseStringTitle("user_dictionary_settings_for_work_pref",
                 PERSONAL_DICTIONARY_FOR_WORK,
                 R.string.user_dict_settings_for_work_title);
+        if (!isTouchHoveringSupported()) {
+            Preference pref = findPreference(KEY_TOUCH_HOVERING);
+            if (pref != null && pref.getParent() != null) {
+                pref.getParent().removePreference(pref);
+            }
+        }
     }
 
     @Override
@@ -133,8 +151,7 @@ public class KeyboardSettings extends DashboardFragment {
                 @Override
                 public List<String> getNonIndexableKeys(Context context) {
                     List<String> keys = super.getNonIndexableKeys(context);
-                    LineageHardwareManager hardware = LineageHardwareManager.getInstance(context);
-                    if (!hardware.isSupported(LineageHardwareManager.FEATURE_TOUCH_HOVERING)) {
+                    if (!isTouchHoveringSupported()) {
                         keys.add(KEY_TOUCH_HOVERING);
                     }
                     return keys;

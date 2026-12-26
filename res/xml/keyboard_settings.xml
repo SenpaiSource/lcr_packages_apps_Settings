@@ -60,12 +60,11 @@
             settings:controller="com.android.settings.language.UserDictionaryPreferenceController" />
     </PreferenceCategory>
 
-    <lineageos.preference.LineageSecureSettingSwitchPreference
+    <co.aospa.framework.preference.SecureSettingSwitchPreference
         android:key="feature_touch_hovering"
         android:title="@string/touchscreen_hovering_title"
         android:summary="@string/touchscreen_hovering_summary"
-        android:defaultValue="false"
-        settings:requiresFeature="lineagehardware:FEATURE_TOUCH_HOVERING" />
+        android:defaultValue="false" />
 
     <SwitchPreferenceCompat
         android:key="vibrate_input_devices"

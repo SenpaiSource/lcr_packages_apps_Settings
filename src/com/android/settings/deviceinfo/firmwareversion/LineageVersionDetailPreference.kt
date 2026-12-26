@@ -47,7 +47,7 @@ class LineageVersionDetailPreference :
         get() = R.string.os_firmware_version_purpose
 
     override val title: Int
-        get() = org.lineageos.platform.internal.R.string.lineage_version
+        get() = com.android.internal.R.string.lineage_version
 
     override val indexable
         get() = false
@@ -107,7 +107,7 @@ class LineageVersionDetailPreference :
 
         const val LINEAGE_VERSION_PROPERTY: String = "ro.lunaris.display.version"
 
-        const val PLATLOGO_PACKAGE_NAME: String = "org.lineageos.lineageparts"
+        const val PLATLOGO_PACKAGE_NAME: String = "com.android.settings"
         const val PLATLOGO_ACTIVITY_CLASS: String = PLATLOGO_PACKAGE_NAME + ".logo.PlatLogoActivity"
     }
 }

@@ -19,10 +19,15 @@ package com.android.settings;
 import android.app.settings.SettingsEnums;
 import android.content.Context;
 import android.os.Bundle;
+import android.os.ServiceManager;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
+
+import vendor.lineage.touch.IGloveMode;
+import vendor.lineage.touch.IHighTouchPollingRate;
 
 import co.aospa.settings.display.PocketJudgePreferenceController;
 
@@ -42,7 +47,6 @@ import com.android.settingslib.core.AbstractPreferenceController;
 import com.android.settingslib.core.lifecycle.Lifecycle;
 import com.android.settingslib.search.SearchIndexable;
 
-import lineageos.hardware.LineageHardwareManager;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -55,6 +59,23 @@ public class DisplaySettings extends DashboardFragment {
     private static final String KEY_HIGH_TOUCH_POLLING_RATE = "high_touch_polling_rate_enable";
     private static final String KEY_HIGH_TOUCH_SENSITIVITY = "high_touch_sensitivity_enable";
     private static final String KEY_PROXIMITY_ON_WAKE = "proximity_on_wake";
+    private static final String KEY_DOUBLE_TAP_SLEEP = "double_tap_sleep_gesture";
+    private static final String KEY_WAKE_WHEN_PLUGGED = "wake_when_plugged_or_unplugged";
+
+    private static boolean isHalDeclared(String descriptor) {
+        try {
+            return ServiceManager.isDeclared(descriptor + "/default");
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    private void hidePreference(String key) {
+        Preference pref = findPreference(key);
+        if (pref != null && pref.getParent() != null) {
+            pref.getParent().removePreference(pref);
+        }
+    }
 
     @Override
     public int getMetricsCategory() {
@@ -74,6 +95,27 @@ public class DisplaySettings extends DashboardFragment {
     @Override
     public void onCreate(Bundle icicle) {
         super.onCreate(icicle);
+        final Context context = getContext();
+        if (context == null) {
+            return;
+        }
+        if (!context.getResources().getBoolean(
+                com.android.internal.R.bool.config_proximityCheckOnWake)) {
+            hidePreference(KEY_PROXIMITY_ON_WAKE);
+        }
+        if (!context.getResources().getBoolean(
+                com.android.internal.R.bool.config_dt2sGestureAvailable)) {
+            hidePreference(KEY_DOUBLE_TAP_SLEEP);
+        }
+        if (!context.getResources().getBoolean(R.bool.config_show_top_level_battery)) {
+            hidePreference(KEY_WAKE_WHEN_PLUGGED);
+        }
+        if (!isHalDeclared(IHighTouchPollingRate.DESCRIPTOR)) {
+            hidePreference(KEY_HIGH_TOUCH_POLLING_RATE);
+        }
+        if (!isHalDeclared(IGloveMode.DESCRIPTOR)) {
+            hidePreference(KEY_HIGH_TOUCH_SENSITIVITY);
+        }
     }
 
     @Override
@@ -118,18 +160,22 @@ public class DisplaySettings extends DashboardFragment {
                 @Override
                 public List<String> getNonIndexableKeys(Context context) {
                     List<String> keys = super.getNonIndexableKeys(context);
-                    LineageHardwareManager hardware = LineageHardwareManager.getInstance(context);
-                    if (!hardware.isSupported(
-                            LineageHardwareManager.FEATURE_HIGH_TOUCH_POLLING_RATE)) {
+                    if (!isHalDeclared(IHighTouchPollingRate.DESCRIPTOR)) {
                         keys.add(KEY_HIGH_TOUCH_POLLING_RATE);
                     }
-                    if (!hardware.isSupported(
-                            LineageHardwareManager.FEATURE_HIGH_TOUCH_SENSITIVITY)) {
+                    if (!isHalDeclared(IGloveMode.DESCRIPTOR)) {
                         keys.add(KEY_HIGH_TOUCH_SENSITIVITY);
                     }
                     if (!context.getResources().getBoolean(
-                            org.lineageos.platform.internal.R.bool.config_proximityCheckOnWake)) {
+                            com.android.internal.R.bool.config_proximityCheckOnWake)) {
                         keys.add(KEY_PROXIMITY_ON_WAKE);
+                    }
+                    if (!context.getResources().getBoolean(
+                            com.android.internal.R.bool.config_dt2sGestureAvailable)) {
+                        keys.add(KEY_DOUBLE_TAP_SLEEP);
+                    }
+                    if (!context.getResources().getBoolean(R.bool.config_show_top_level_battery)) {
+                        keys.add(KEY_WAKE_WHEN_PLUGGED);
                     }
                     return keys;
                 }

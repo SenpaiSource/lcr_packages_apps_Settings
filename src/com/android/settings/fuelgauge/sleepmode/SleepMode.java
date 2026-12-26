@@ -38,7 +38,7 @@ import androidx.preference.PreferenceScreen;
 import com.android.internal.logging.nano.MetricsProto;
 import com.android.settings.R;
 import com.android.settings.SettingsPreferenceFragment;
-import lineageos.preference.SecureSettingMainSwitchPreference;
+import org.lunaris.settings.preferences.SecureSettingMainSwitchPreference;
 
 import java.time.format.DateTimeFormatter;
 import java.time.LocalTime;
