@@ -165,6 +165,11 @@ public class MobileDataPreferenceController extends TelephonyTogglePreferenceCon
             // checked in updateState()
 // QTI_END: 2022-10-07: Telephony: Merge "Show warning when user tries to turn off data/roaming/C_IWLAN toggle" into t-keystone-qcom-dev
 // QTI_BEGIN: 2022-11-27: Telephony: Add DSDA DDS case support
+            if (mDdsDataOptionStateTuner == null) {
+                mDdsDataOptionStateTuner = new DdsDataOptionStateTuner(
+                        getTelephonyManager(), mSubscriptionManager,
+                        () -> updateState(mPreference));
+            }
             mDdsDataOptionStateTuner.register(mContext, mSubId);
 // QTI_END: 2022-11-27: Telephony: Add DSDA DDS case support
         }
@@ -175,7 +180,9 @@ public class MobileDataPreferenceController extends TelephonyTogglePreferenceCon
         mMobileNetworkRepository.removeRegister(this);
         if (mSubId != SubscriptionManager.INVALID_SUBSCRIPTION_ID) {
 // QTI_BEGIN: 2022-11-27: Telephony: Add DSDA DDS case support
-            mDdsDataOptionStateTuner.unregister(mContext);
+            if (mDdsDataOptionStateTuner != null) {
+                mDdsDataOptionStateTuner.unregister(mContext);
+            }
 // QTI_END: 2022-11-27: Telephony: Add DSDA DDS case support
         }
     }
@@ -247,7 +254,7 @@ public class MobileDataPreferenceController extends TelephonyTogglePreferenceCon
             mPreference.setSummary(R.string.mobile_data_settings_summary_auto_switch);
         } else {
 // QTI_BEGIN: 2022-11-27: Telephony: Add DSDA DDS case support
-            if (mDdsDataOptionStateTuner.isDisallowed()) {
+            if (mDdsDataOptionStateTuner != null && mDdsDataOptionStateTuner.isDisallowed()) {
                 Log.d(TAG, "nDDS voice call in ongoing");
                 // we will get inside this block only when the current instance is for the DDS
                 if (isChecked()) {
